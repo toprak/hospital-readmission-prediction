@@ -28,7 +28,7 @@ custom_threshold = st.sidebar.slider("Decision Threshold", 0.0, 1.0, 0.85, 0.01)
 
 # --- MAIN SCREEN (Minimalist) ---
 st.title("🏥 Readmission Risk Prediction")
-st.markdown("Evaluate 30-day readmission probability based on clinical metrics.")
+st.markdown("Evaluate readmission probability based on clinical metrics.")
 st.divider() # Elegant divider line
 
 st.subheader("Patient Data")
@@ -92,6 +92,6 @@ if st.button("Calculate Risk", type="primary", use_container_width=True):
         
     # Displaying results neatly
     if raw_probability > custom_threshold:
-        st.error(f"⚠️ **HIGH RISK:** Probability of readmission within 30 days is **{raw_probability * 100:.1f}%**")
+        st.error(f"⚠️ **HIGH RISK:** Probability of readmission is **{raw_probability * 100:.1f}%**")
     else:
-        st.success(f"✅ **LOW RISK:** Probability of readmission within 30 days is **{raw_probability * 100:.1f}%**")
+        st.success(f"✅ **LOW RISK:** Probability of readmission is **{raw_probability * 100:.1f}%**")
